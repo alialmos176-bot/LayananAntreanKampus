@@ -1,0 +1,13 @@
+
+# Hasil kompilasi Java
+out/
+target/
+# File sementara
+*.class
+*.log
+
+# Pengaturan lokal VS Code
+.vscode/
+# File sementara Python
+__pycache__/
+*.pyc
