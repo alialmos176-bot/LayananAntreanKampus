@@ -34,6 +34,25 @@ public class AntreanTest {
         }
     }
 
+    // Mock Implementor yang sengaja mengalami exception
+    static class MockMediaError implements MediaAntrean {
+
+        @Override
+        public boolean aktif() {
+            return true;
+        }
+
+        @Override
+        public void tampilkan(String judul, String isi) {
+            throw new RuntimeException("Media utama mengalami kerusakan");
+        }
+
+        @Override
+        public String nama() {
+            return "Mock Media Error";
+        }
+    }
+
     // 1. Menguji judul antrean reguler
     @Test
     public void testJudulAntreanReguler() {
@@ -86,7 +105,7 @@ public class AntreanTest {
         assertEquals("Nomor antrean Anda: A003", media.isi);
     }
 
-    // 6. Menguji fallback otomatis
+    // 6. Menguji fallback ketika media utama tidak aktif
     @Test
     public void testFallbackOtomatis() {
         MockMedia mediaUtama = new MockMedia(false);
@@ -100,6 +119,23 @@ public class AntreanTest {
 
         assertEquals("ANTREAN REGULER", mediaCadangan.judul);
         assertEquals("Nomor antrean Anda: A004", mediaCadangan.isi);
+        assertSame(mediaCadangan, antrean.media);
+    }
+
+    // 7. Menguji fallback ketika media utama mengalami exception
+    @Test
+    public void testFallbackKetikaException() {
+        MockMediaError mediaUtama = new MockMediaError();
+        MockMedia mediaCadangan = new MockMedia(true);
+
+        Antrean antrean =
+            new AntreanReguler(mediaUtama, "A005");
+
+        antrean.setMediaCadangan(mediaCadangan);
+        antrean.panggil();
+
+        assertEquals("ANTREAN REGULER", mediaCadangan.judul);
+        assertEquals("Nomor antrean Anda: A005", mediaCadangan.isi);
         assertSame(mediaCadangan, antrean.media);
     }
 }

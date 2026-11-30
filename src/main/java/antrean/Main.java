@@ -10,7 +10,7 @@ public class Main {
         System.out.println("          BRIDGE PATTERN");
         System.out.println("==================================");
 
-        // Media berdasarkan konfigurasi
+        // Media utama dipilih melalui Factory
         MediaAntrean media =
                 MediaFactory.bacaKonfigurasi();
 
@@ -42,21 +42,22 @@ public class Main {
 
         janji.panggil();
 
-        // Pengujian fallback
-        
-        // Pengujian fallback
+        // Pengujian fallback melalui Factory
         System.out.println("\n--- PENGUJIAN FALLBACK ---");
+
+        MediaAntrean mediaTidakAktif =
+                MediaFactory.buatMedia("tidak_aktif");
+
+        MediaAntrean mediaCadangan =
+                MediaFactory.buatMedia("notifikasi");
 
         Antrean pengujian =
                 new AntreanReguler(
-                        new MediaTidakAktif(), "A002");
+                        mediaTidakAktif, "A002");
 
-        // Media cadangan diberikan dari luar
-        pengujian.setMediaCadangan(
-                new NotifikasiAplikasi());
+        pengujian.setMediaCadangan(mediaCadangan);
 
         pengujian.panggil();
-
 
         System.out.println("\n==================================");
         System.out.println("      PROGRAM SELESAI");

@@ -49,3 +49,15 @@ class NotifikasiAplikasi(MediaAntrean):
 
     def nama(self):
         return "Notifikasi Aplikasi"
+    
+# Concrete Implementor 3 - Media Tidak Aktif
+class MediaTidakAktif(MediaAntrean):
+
+    def aktif(self):
+        return False
+
+    def tampilkan(self, judul, isi):
+        print("Media tidak dapat digunakan.")
+
+    def nama(self):
+        return "Media Tidak Aktif"

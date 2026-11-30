@@ -1,3 +1,4 @@
+
 from abc import ABC, abstractmethod
 
 
@@ -6,21 +7,55 @@ class Antrean(ABC):
 
     def __init__(self, media):
         self.media = media
+        self.media_cadangan = None
 
     def set_media(self, media):
         self.media = media
 
+    def set_media_cadangan(self, media):
+        self.media_cadangan = media
+
+    def gunakan_media(self, target):
+        if target is None:
+            return False
+
+        try:
+            if not target.aktif():
+                return False
+
+            print("Media yang digunakan:", target.nama())
+
+            target.tampilkan(
+                self.susun_judul(),
+                self.susun_isi()
+            )
+
+            return True
+
+        except Exception as e:
+            print("Media mengalami kegagalan:", e)
+            return False
+
     def panggil(self):
-        if self.media is None or not self.media.aktif():
-            print("Media utama tidak aktif.")
+
+        # Mencoba media utama
+        if self.gunakan_media(self.media):
             return
 
-        print("Media yang digunakan:", self.media.nama())
+        print("Media utama tidak aktif atau mengalami kegagalan.")
 
-        self.media.tampilkan(
-            self.susun_judul(),
-            self.susun_isi()
-        )
+        # Memeriksa media cadangan
+        if self.media_cadangan is None:
+            print("Media cadangan tidak tersedia.")
+            return
+
+        print("Mengalihkan ke media cadangan.")
+
+        # Mencoba media cadangan
+        if self.gunakan_media(self.media_cadangan):
+            self.set_media(self.media_cadangan)
+        else:
+            print("Media cadangan tidak tersedia atau mengalami kegagalan.")
 
     @abstractmethod
     def susun_judul(self):
